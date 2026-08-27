@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVAFLIX — Entertainment. Your Way.</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              red: '#E50914',
+              crimson: '#B81D24',
+              ruby: '#FF2E4C',
+              dark: '#050507',
+              card: '#0D0D12',
+              surface: '#14141C',
+              border: '#242430'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070505; }
+    ::-webkit-scrollbar-thumb { background: #242430; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E50914; }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: rgba(13, 13, 18, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-nav {
+      background: rgba(5, 5, 7, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+    .hero-mask {}
+
+    /* Ambient Glow Blobs */
+    .ambient-glow-1 {
+      position: absolute;
+      top: 10%;
+      left: 15%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.18) 0%, transparent 70%);
+      filter: blur(70px);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 14s ease-in-out infinite alternate;
+    }
+    .ambient-glow-2 {
+      position: absolute;
+      top: 55%;
+      right: 10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
+      filter: blur(90px);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 18s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -30px) scale(1.15); }
+      100% { transform: translate(-30px, 40px) scale(0.9); }
+    }
+
+    /* Cinematic Ken-Burns Zoom */
+    .animate-ken-burns {
+      animation: kenBurns 22s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.12) translate(-1%, -1%); }
+    }
+
+    /* Neon Red Edge Breathing */
+    .pulse-glow-red {
+      animation: neonPulse 3s ease-in-out infinite alternate;
+    }
+    @keyframes neonPulse {
+      0% { box-shadow: 0 0 15px rgba(229, 9, 20, 0.25), inset 0 0 10px rgba(229, 9, 20, 0.1); }
+      100% { box-shadow: 0 0 32px rgba(229, 9, 20, 0.6), inset 0 0 16px rgba(229, 9, 20, 0.3); }
+    }
+
+    /* Card Micro-Interaction & Shimmer */
+    .cinema-card {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .cinema-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 35px -10px rgba(229, 9, 20, 0.35);
+      border-color: rgba(229, 9, 20, 0.65);
+    }
+    .cinema-card:hover .card-play-btn {
+      transform: scale(1.15);
+      background-color: #E50914;
+      color: #FFFFFF;
+      box-shadow: 0 0 20px rgba(229, 9, 20, 0.8);
+    }
+
+    /* Cinematic Intro Animation */
+    #cinematic-intro {
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .intro-logo-anim {
+      animation: introLogoZoom 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes introLogoZoom {
+      0% { transform: scale(0.6) translateY(30px); opacity: 0; filter: blur(12px); }
+      40% { transform: scale(1.05) translateY(0); opacity: 1; filter: blur(0); }
+      80% { transform: scale(1); opacity: 1; filter: blur(0); }
+      100% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .intro-beam {
+      animation: beamSweep 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes beamSweep {
+      0% { width: 0%; opacity: 0; }
+      50% { width: 100%; opacity: 1; box-shadow: 0 0 30px #E50914; }
+      100% { width: 100%; opacity: 0.8; }
+    }
+
+    /* Modal Animation */
+    .modal-enter {
+      animation: modalPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .drawer-enter {
+      animation: drawerSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes drawerSlide {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(0); }
+    }
+
+    .ball-dot {
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-[#050507] text-slate-100 font-sans antialiased selection:bg-red-600 selection:text-white overflow-x-hidden relative">
+
+  <!-- ==================== 0. CINEMATIC INTRO OVERLAY ==================== -->
+  <div id="cinematic-intro" class="fixed inset-0 z-50 bg-[#050507] flex flex-col items-center justify-center pointer-events-auto">
+    <div class="relative flex flex-col items-center justify-center space-y-6 intro-logo-anim">
+      
+      <div class="h-24 w-24 rounded-3xl bg-gradient-to-tr from-red-600 via-rose-600 to-amber-500 p-[3px] shadow-[0_0_60px_rgba(229,9,20,0.8)] flex items-center justify-center">
+        <div class="h-full w-full bg-[#050507] rounded-[22px] flex items-center justify-center">
+          <i data-lucide="clapperboard" class="h-12 w-12 text-red-600 animate-pulse"></i>
+        </div>
+      </div>
+
+      <div class="text-center space-y-1">
+        <h1 class="text-5xl sm:text-6xl font-black tracking-widest text-white">
+          NOVA<span class="text-red-600">FLIX</span>
+        </h1>
+        <p class="text-xs tracking-[0.3em] text-slate-400 uppercase font-bold">
+          Entertainment. Your Way.
+        </p>
+      </div>
+
+      <div class="h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent intro-beam max-w-xs mx-auto rounded-full"></div>
+    </div>
+  </div>
+
+  <!-- Dynamic Ambient Glow Blobs -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- ==================== LOGIN / SIGN IN MODAL ==================== -->
+  <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl hidden p-4 transition-all">
+    <div class="relative w-full max-w-md bg-[#0D0D12]/95 border border-red-600/30 rounded-3xl p-8 shadow-[0_0_60px_rgba(229,9,20,0.3)] space-y-6 modal-enter">
+      
+      <button onclick="toggleLoginModal()" class="absolute top-6 right-6 text-slate-400 hover:text-white transition-colors hover:rotate-90 duration-300">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+
+      <div class="space-y-1 text-center">
+        <div class="inline-flex items-center gap-2 mb-2">
+          <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-red-600 via-red-500 to-rose-400 p-[2px] shadow-[0_0_20px_rgba(229,9,20,0.6)] animate-pulse">
+            <div class="h-full w-full bg-[#050507] rounded-[10px] flex items-center justify-center">
+              <i data-lucide="clapperboard" class="h-5 w-5 text-red-500"></i>
+            </div>
+          </div>
+          <span class="text-2xl font-black tracking-wider text-white">
+            NOVA<span class="text-red-600">FLIX</span>
+          </span>
+        </div>
+        <h2 class="text-xl font-bold text-white">Sign In</h2>
+        <p class="text-xs text-slate-400">Unlock your cinematic universe & paired snacks</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Email or Mobile Number</label>
+          <input type="text" required placeholder="name@example.com" class="w-full h-11 px-4 rounded-xl bg-[#14141C] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/30 transition-all">
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Password</label>
+          <input type="password" required placeholder="••••••••" class="w-full h-11 px-4 rounded-xl bg-[#14141C] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/30 transition-all">
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked class="rounded border-white/20 bg-slate-800 text-red-600 focus:ring-0">
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="text-red-500 hover:underline">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white font-black text-sm shadow-[0_0_25px_rgba(229,9,20,0.45)] hover:shadow-[0_0_35px_rgba(229,9,20,0.7)] hover:scale-[1.02] active:scale-[0.98] transition-all">
+          Sign In
+        </button>
+      </form>
+
+      <div class="text-center text-xs text-slate-400 pt-2 border-t border-white/5">
+        New to Novaflix? <a href="#" class="text-red-500 font-bold hover:underline">Create an account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. GLOBAL NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full glass-nav border-b border-red-950/40 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo & Main Nav -->
+      <div class="flex items-center gap-8">
+        <div onclick="filterByGenre('All')" class="flex items-center gap-2 group cursor-pointer">
+          <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-red-600 via-red-500 to-rose-400 p-[2px] shadow-[0_0_20px_rgba(229,9,20,0.6)] group-hover:scale-105 transition-transform">
+            <div class="h-full w-full bg-[#050507] rounded-[10px] flex items-center justify-center">
+              <i data-lucide="clapperboard" class="h-5 w-5 text-red-500 group-hover:rotate-12 transition-transform duration-300"></i>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent leading-none">
+              NOVA<span class="text-red-600">FLIX</span>
+            </span>
+            <span class="text-[8px] tracking-widest text-red-400 uppercase font-bold mt-1">
+              Entertainment. Your Way.
+            </span>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-1.5">
+          <button onclick="filterByGenre('All')" class="px-4 py-2 rounded-full text-sm font-semibold text-white bg-red-600/20 border border-red-600/40 shadow-inner flex items-center gap-2 hover:bg-red-600/30 transition-all">
+            <i data-lucide="film" class="h-4 w-4 text-red-500"></i> Browse
+          </button>
+          <a href="#plans-section" class="px-4 py-2 rounded-full text-sm font-semibold text-rose-300 hover:bg-red-600/20 border border-red-600/30 transition-all flex items-center gap-2">
+            <i data-lucide="sparkles" class="h-4 w-4 text-red-400"></i> Plans
+            <span class="px-1.5 py-0.5 bg-gradient-to-r from-red-600 to-amber-500 text-white text-[10px] font-black rounded shadow-sm">VIP</span>
+          </a>
+          <a href="#kids-section" class="px-4 py-2 rounded-full text-sm font-semibold text-amber-300 hover:bg-amber-500/15 border border-amber-500/30 transition-all flex items-center gap-2">
+            <i data-lucide="smile" class="h-4 w-4 text-amber-400 animate-bounce"></i> Kids Zone
+            <span class="px-1.5 py-0.5 bg-amber-500 text-slate-950 text-[10px] font-black rounded shadow-sm">SAFE</span>
+          </a>
+          <a href="#live-cricket-section" class="px-4 py-2 rounded-full text-sm font-medium text-red-400 hover:bg-red-500/10 transition-all flex items-center gap-2">
+            <i data-lucide="trophy" class="h-4 w-4 text-red-500"></i> Live Cricket
+            <span class="px-1.5 py-0.5 bg-red-600 text-[10px] font-black rounded text-white animate-pulse">LIVE</span>
+          </a>
+          <button onclick="toggleSnackDrawer()" class="px-4 py-2 rounded-full text-sm font-medium text-amber-400 hover:bg-amber-500/10 transition-all flex items-center gap-2">
+            <i data-lucide="popcorn" class="h-4 w-4"></i> Snacks
+          </button>
+        </nav>
+      </div>
+
+      <!-- Action Items -->
+      <div class="flex items-center gap-3">
+        <!-- Live Search Box -->
+        <div class="relative hidden sm:block">
+          <input 
+            type="text" 
+            id="movie-search" 
+            oninput="handleSearch(this.value)" 
+            placeholder="Search movies, cast, genres..." 
+            class="w-56 h-10 pl-9 pr-4 text-xs rounded-full bg-[#0D0D12] border border-white/10 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/30 focus:w-64 transition-all"
+          >
+          <i data-lucide="search" class="absolute left-3 top-3 h-4 w-4 text-slate-400"></i>
+        </div>
+
+        <!-- Upgrade Button -->
+        <a href="#plans-section" class="px-3.5 py-2 rounded-full bg-gradient-to-r from-red-600 to-rose-600 text-white font-bold text-xs hidden lg:flex items-center gap-1.5 shadow-[0_0_15px_rgba(229,9,20,0.35)] hover:scale-105 active:scale-95 transition-all">
+          <i data-lucide="zap" class="h-3.5 w-3.5 fill-current"></i> Subscribe
+        </a>
+
+        <!-- Login Button -->
+        <button onclick="toggleLoginModal()" class="px-4 py-2 rounded-full bg-[#14141C] hover:bg-white/10 border border-white/10 text-white font-bold text-xs flex items-center gap-1.5 transition-all">
+          <i data-lucide="log-in" class="h-4 w-4"></i>
+          <span id="login-btn-text">Sign In</span>
+        </button>
+
+        <!-- Snack Cart Trigger -->
+        <button onclick="toggleSnackDrawer()" class="relative px-3.5 py-2 rounded-full bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/30 text-amber-300 hover:border-amber-400 hover:scale-105 flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(245,158,11,0.15)]">
+          <i data-lucide="shopping-bag" class="h-4 w-4 text-amber-400"></i>
+          <span class="text-xs font-bold hidden sm:inline">Bites</span>
+          <span id="cart-badge" class="h-5 w-5 rounded-full bg-amber-500 text-slate-950 font-black text-xs flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Profile Avatar -->
+        <button onclick="toggleProfileModal()" class="flex items-center gap-2 pl-2 border-l border-white/10 group focus:outline-none">
+          <div class="h-10 w-10 rounded-full bg-gradient-to-tr from-red-600 to-rose-500 p-[2px] shadow-[0_0_12px_rgba(229,9,20,0.4)]">
+            <div id="nav-avatar" class="h-full w-full rounded-full bg-[#0D0D12] flex items-center justify-center font-bold text-xs text-white group-hover:scale-105 transition-transform">
+              AL
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. MAIN CONTENT ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-16 relative z-10">
+
+    <!-- DYNAMIC HERO BILLBOARD -->
+    <section id="hero-section" class="relative rounded-3xl overflow-hidden min-h-[560px] flex items-end p-8 sm:p-14 border border-red-950/50 pulse-glow-red transition-all duration-700">
+    </section>
+
+    <!-- GENRE FILTER CHIPS -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="genre-filter-chips">
+      <!-- Generated via JS -->
+    </div>
+
+    <!-- ==================== 3. FEATURED MOVIES CATALOG ==================== -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="catalog-title" class="text-xl font-black text-white flex items-center gap-2">
+          <i data-lucide="film" class="h-5 w-5 text-red-500"></i> Featured Movies & Series
+        </h2>
+        <span id="result-count" class="text-xs text-slate-400 font-medium"></span>
+      </div>
+
+      <!-- Dynamic Movie Grid -->
+      <div id="movies-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. SUBSCRIPTION PLANS SECTION ==================== -->
+    <section id="plans-section" class="space-y-8 rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-[#0D0D12] via-[#14141C] to-[#07070A] border border-red-950/60 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative overflow-hidden">
+      
+      <!-- Section Title -->
+      <div class="text-center space-y-2 max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 border border-red-600/40 text-red-400 text-xs font-black uppercase tracking-wider">
+          <i data-lucide="sparkles" class="h-3.5 w-3.5"></i> Flexible Membership
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+          Choose Your <span class="bg-gradient-to-r from-red-500 to-rose-400 bg-clip-text text-transparent">Cinema Plan</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Stream in 4K Ultra HD with Dolby Atmos audio. Switch or cancel anytime with zero cancellation charges.
+        </p>
+      </div>
+
+      <!-- Plans Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+        
+        <!-- Plan 1: Mobile -->
+        <div class="rounded-3xl p-6 bg-[#090C14] border border-white/5 space-y-6 flex flex-col justify-between hover:border-red-600/40 transition-all duration-300">
+          <div class="space-y-4">
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Basic Tier</span>
+              <h3 class="text-2xl font-black text-white">Mobile Pass</h3>
+              <p class="text-xs text-slate-400">For phone and tablet streaming</p>
+            </div>
+            
+            <div class="pt-2">
+              <span class="text-3xl sm:text-4xl font-black text-white">₹149</span>
+              <span class="text-xs text-slate-400 font-medium">/ 3 Months</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-slate-300 pt-3 border-t border-white/5">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-red-500"></i> 1 Device at a time</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-red-500"></i> HD 720p Video Quality</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-red-500"></i> Access all Movies & Sports</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-red-500"></i> Concession Snack Delivery</li>
+              <li class="flex items-center gap-2 text-slate-600"><i data-lucide="x" class="h-4 w-4"></i> TV & Laptop Support</li>
+            </ul>
+          </div>
+
+          <button onclick="subscribePlan('Mobile Pass', '₹149')" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-all">
+            Get Mobile Plan
+          </button>
+        </div>
+
+        <!-- Plan 2: Super / Best Value (Featured) -->
+        <div class="rounded-3xl p-6 bg-gradient-to-b from-red-600/20 via-[#0D0D12] to-[#07070A] border-2 border-red-600 space-y-6 flex flex-col justify-between shadow-[0_0_35px_rgba(229,9,20,0.35)] relative transform md:-translate-y-2">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg">
+            ★ Most Popular
+          </div>
+
+          <div class="space-y-4 pt-2">
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-red-400 uppercase tracking-wider">All Access Tier</span>
+              <h3 class="text-2xl font-black text-white">Super Cinema</h3>
+              <p class="text-xs text-slate-300">TV, Laptop and Mobile streaming</p>
+            </div>
+            
+            <div class="pt-2">
+              <span class="text-3xl sm:text-4xl font-black text-white">₹499</span>
+              <span class="text-xs text-slate-400 font-medium">/ 1 Year</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-slate-200 pt-3 border-t border-red-600/30">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-red-400"></i> 2 Simultaneous Screens</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-red-400"></i> Full HD 1080p Resolution</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-red-400"></i> Dolby 5.1 Surround Audio</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-red-400"></i> Live Cricket 60FPS Stadium Feed</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-red-400"></i> Priority 15-Min Snack Delivery</li>
+            </ul>
+          </div>
+
+          <button onclick="subscribePlan('Super Cinema', '₹499')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-500 text-white font-black text-xs shadow-[0_0_20px_rgba(229,9,20,0.5)] hover:brightness-110 active:scale-95 transition-all">
+            Subscribe Now
+          </button>
+        </div>
+
+        <!-- Plan 3: Premium 4K UHD -->
+        <div class="rounded-3xl p-6 bg-[#090C14] border border-amber-500/20 space-y-6 flex flex-col justify-between hover:border-amber-500/50 transition-all duration-300">
+          <div class="space-y-4">
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Ultimate Tier</span>
+              <h3 class="text-2xl font-black text-white">Premium 4K Ultra</h3>
+              <p class="text-xs text-slate-400">Highest fidelity cinema & zero ads</p>
+            </div>
+            
+            <div class="pt-2">
+              <span class="text-3xl sm:text-4xl font-black text-white">₹899</span>
+              <span class="text-xs text-slate-400 font-medium">/ 1 Year</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-slate-300 pt-3 border-t border-white/5">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-amber-400"></i> 4 Simultaneous Screens (4K UHD)</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-amber-400"></i> Dolby Vision & Dolby Atmos</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-amber-400"></i> 100% Ad-Free Entertainment</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-amber-400"></i> Unlimited Offline Downloads</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-amber-400"></i> Free Delivery on All Movie Bites</li>
+            </ul>
+          </div>
+
+          <button onclick="subscribePlan('Premium 4K Ultra', '₹899')" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black text-xs hover:brightness-110 active:scale-95 transition-all shadow-[0_0_15px_rgba(245,158,11,0.25)]">
+            Get Premium 4K
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. KIDS ZONE SECTION ==================== -->
+    <section id="kids-section" class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-amber-500/10 via-[#0D0D12] to-yellow-500/5 border border-amber-500/30 space-y-6 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-500/30 text-xl shadow-[0_0_15px_rgba(245,158,11,0.25)]">
+            🧸
+          </div>
+          <div>
+            <h2 class="text-xl font-black text-white flex items-center gap-2">
+              Kids & Family Zone <span class="px-2 py-0.5 text-[10px] font-black rounded-md bg-amber-500 text-slate-950">Age 3-12 Safe</span>
+            </h2>
+            <p class="text-xs text-slate-400">Curated animated wonders, family adventures & learning shows</p>
+          </div>
+        </div>
+
+        <button onclick="selectProfile('Kids', 'KD')" class="px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:scale-105 active:scale-95">
+          <i data-lucide="lock" class="h-3.5 w-3.5"></i> Launch Kids Profile Mode
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Kids Card 1 -->
+        <div onclick="launchVideoPlayerById('m4')" class="cinema-card group relative bg-[#14141C] rounded-2xl border border-amber-500/20 overflow-hidden p-3.5 cursor-pointer">
+          <div class="aspect-video rounded-xl bg-slate-800 mb-3 relative overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop" alt="Kids Adventure" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-all"></div>
+            <div class="card-play-btn h-9 w-9 rounded-full bg-amber-500/80 text-black flex items-center justify-center transition-all duration-300">
+              <i data-lucide="play" class="h-4 w-4 fill-current ml-0.5"></i>
+            </div>
+            <span class="absolute top-2 left-2 text-[9px] font-black uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">
+              Animation
+            </span>
+          </div>
+          <h3 class="font-bold text-sm text-white group-hover:text-amber-400 transition-colors">Cosmic Explorer Friends</h3>
+          <p class="text-xs text-slate-400">Family • Fun Learning • ★ 4.9</p>
+        </div>
+
+        <!-- Kids Card 2 -->
+        <div onclick="launchVideoPlayerById('m2')" class="cinema-card group relative bg-[#14141C] rounded-2xl border border-amber-500/20 overflow-hidden p-3.5 cursor-pointer">
+          <div class="aspect-video rounded-xl bg-slate-800 mb-3 relative overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=600&auto=format&fit=crop" alt="Fantasy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-all"></div>
+            <div class="card-play-btn h-9 w-9 rounded-full bg-amber-500/80 text-black flex items-center justify-center transition-all duration-300">
+              <i data-lucide="play" class="h-4 w-4 fill-current ml-0.5"></i>
+            </div>
+            <span class="absolute top-2 left-2 text-[9px] font-black uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">
+              Adventure
+            </span>
+          </div>
+          <h3 class="font-bold text-sm text-white group-hover:text-amber-400 transition-colors">Dragon Kingdom Tales</h3>
+          <p class="text-xs text-slate-400">Ages 6+ • Fantasy • ★ 4.8</p>
+        </div>
+
+        <!-- Kids Card 3 -->
+        <div onclick="launchVideoPlayerById('m1')" class="cinema-card group relative bg-[#14141C] rounded-2xl border border-amber-500/20 overflow-hidden p-3.5 cursor-pointer">
+          <div class="aspect-video rounded-xl bg-slate-800 mb-3 relative overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop" alt="Magic" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-all"></div>
+            <div class="card-play-btn h-9 w-9 rounded-full bg-amber-500/80 text-black flex items-center justify-center transition-all duration-300">
+              <i data-lucide="play" class="h-4 w-4 fill-current ml-0.5"></i>
+            </div>
+            <span class="absolute top-2 left-2 text-[9px] font-black uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">
+              Kids Songs
+            </span>
+          </div>
+          <h3 class="font-bold text-sm text-white group-hover:text-amber-400 transition-colors">Starlight Sing-Alongs</h3>
+          <p class="text-xs text-slate-400">All Ages • Music • ★ 4.9</p>
+        </div>
+
+        <!-- Kids Card 4 -->
+        <div onclick="launchVideoPlayerById('m3')" class="cinema-card group relative bg-[#14141C] rounded-2xl border border-amber-500/20 overflow-hidden p-3.5 cursor-pointer">
+          <div class="aspect-video rounded-xl bg-slate-800 mb-3 relative overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600&auto=format&fit=crop" alt="Robotics" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-all"></div>
+            <div class="card-play-btn h-9 w-9 rounded-full bg-amber-500/80 text-black flex items-center justify-center transition-all duration-300">
+              <i data-lucide="play" class="h-4 w-4 fill-current ml-0.5"></i>
+            </div>
+            <span class="absolute top-2 left-2 text-[9px] font-black uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">
+              Sci-Fi Junior
+            </span>
+          </div>
+          <h3 class="font-bold text-sm text-white group-hover:text-amber-400 transition-colors">Robo Hero Quest</h3>
+          <p class="text-xs text-slate-400">Ages 8+ • Heroics • ★ 4.7</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. LIVE CRICKET SCORECARD & MULTICAM HUB ==================== -->
+    <section id="live-cricket-section" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="h-3 w-3 rounded-full bg-red-600 animate-ping"></span>
+          <h2 class="text-xl font-black text-white flex items-center gap-2">
+            <i data-lucide="trophy" class="h-5 w-5 text-red-500"></i> ICC T20 World Cup Final — Live Score
+          </h2>
+        </div>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-red-600/10 border border-red-600/30 text-red-400 flex items-center gap-1.5 shadow-[0_0_15px_rgba(229,9,20,0.2)]">
+          <span class="h-2 w-2 rounded-full bg-red-600 animate-pulse"></span> LIVE NOW (2nd Innings)
+        </span>
+      </div>
+
+      <div class="rounded-3xl bg-gradient-to-br from-[#0D0D12] via-[#14141C] to-[#07070A] border border-red-950/50 p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
+        
+        <!-- Scoreboard Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/5">
+          <div>
+            <span class="text-xs font-bold text-red-500 uppercase tracking-widest">Match 55 of 55 • Narendra Modi Stadium</span>
+            <p class="text-xs text-slate-400 mt-0.5">India won the toss and elected to bat first</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30 flex items-center gap-1">
+              <i data-lucide="activity" class="h-3 w-3 animate-spin"></i> Live Auto-Sync Active
+            </span>
+            <button onclick="simulateNextBall()" class="px-3.5 py-1.5 bg-red-600/20 hover:bg-red-600 text-xs font-bold text-white border border-red-600/40 rounded-xl hover:scale-105 active:scale-95 transition-all shadow-[0_0_15px_rgba(229,9,20,0.2)]">
+              ⚡ Simulate Next Ball
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Team Score Display -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          
+          <!-- Team 1: IND -->
+          <div class="p-5 rounded-2xl bg-[#050507] border border-white/5 space-y-3 relative overflow-hidden transition-all hover:border-red-600/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">🇮🇳</span>
+                <div>
+                  <h3 class="font-extrabold text-base text-white">India</h3>
+                  <p class="text-[11px] text-emerald-400 font-semibold">1st Innings Completed</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl sm:text-3xl font-black text-white">194<span class="text-slate-500 text-lg">/4</span></p>
+                <p class="text-xs text-slate-400 font-mono">20.0 Overs (RR: 9.70)</p>
+              </div>
+            </div>
+            <div class="text-xs text-slate-400 border-t border-white/5 pt-2 flex justify-between">
+              <span>Top Scorer: <strong>V. Kohli 76* (59)</strong></span>
+              <span>Extras: <strong>8</strong></span>
+            </div>
+          </div>
+
+          <!-- Team 2: AUS (Active Chaser) -->
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-red-600/15 via-[#050507] to-rose-600/10 border border-red-600/40 space-y-3 relative overflow-hidden shadow-[0_0_25px_rgba(229,9,20,0.15)]">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">🇦🇺</span>
+                <div>
+                  <h3 class="font-extrabold text-base text-white">Australia</h3>
+                  <p class="text-[11px] text-red-400 font-bold animate-pulse">Batting • Need <span id="cricket-req-runs">32</span> runs in <span id="cricket-req-balls">18</span> balls</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl sm:text-3xl font-black text-white">
+                  <span id="cricket-live-score">163</span><span class="text-red-500 text-lg">/<span id="cricket-live-wickets">3</span></span>
+                </p>
+                <p class="text-xs text-slate-400 font-mono">
+                  <span id="cricket-live-overs">17.0</span> / 20 Overs (CRR: <span id="cricket-crr">9.58</span>)
+                </p>
+              </div>
+            </div>
+            <div class="text-xs text-slate-300 border-t border-white/5 pt-2 flex justify-between">
+              <span>On Strike: <strong id="cricket-batsman">T. Head 84* (48)</strong></span>
+              <span>Bowler: <strong id="cricket-bowler">J. Bumrah (3.0-0-24-2)</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Current Over Ball-by-Ball Tracker -->
+        <div class="p-4 rounded-2xl bg-[#050507]/90 border border-white/5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400 font-semibold flex items-center gap-1.5">
+              <i data-lucide="circle-dot" class="h-3.5 w-3.5 text-red-500 animate-spin"></i> This Over (Over 18):
+            </span>
+            <span id="cricket-commentary" class="text-red-300 font-medium italic">Bumrah running in to Head...</span>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1 overflow-x-auto" id="cricket-balls-container">
+            <span class="h-8 w-8 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center border border-white/10">1</span>
+            <span class="h-8 w-8 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center border border-white/10">4</span>
+            <span class="h-8 w-8 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center border border-white/10">0</span>
+            <span class="h-8 w-8 rounded-full bg-red-600 text-white font-black text-xs flex items-center justify-center shadow-[0_0_12px_rgba(229,9,20,0.6)]">6</span>
+            <span class="h-8 w-8 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center border border-white/10">2</span>
+          </div>
+        </div>
+
+        <!-- Stadium Stream Video Launcher & Camera Selector -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400">Stadium Multicam:</span>
+            <button onclick="launchLiveStream('Main Stadium 4K')" class="px-3 py-1.5 rounded-lg bg-red-600/20 text-red-400 font-bold border border-red-600/30 hover:bg-red-600 hover:text-white transition-all flex items-center gap-1.5 shadow-[0_0_12px_rgba(229,9,20,0.2)]">
+              <i data-lucide="play" class="h-3 w-3 fill-current"></i> Main Feed (4K 60FPS)
+            </button>
+            <button onclick="launchLiveStream('Pitch Cam 360')" class="px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 font-medium hover:bg-white/10 transition-all">
+              Pitch Ultra-Slow
+            </button>
+            <button onclick="launchLiveStream('Spider Cam Arena')" class="px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 font-medium hover:bg-white/10 transition-all">
+              Spider Cam High
+            </button>
+          </div>
+
+          <button onclick="toggleSnackDrawer()" class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-[0_0_20px_rgba(245,158,11,0.35)] hover:scale-105 active:scale-95 transition-all">
+            🍿 Order Match-Day Concessions
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. IN-PLAYER SNACK DRAWER ==================== -->
+  <aside id="snack-drawer" class="fixed inset-0 z-50 flex justify-end bg-black/80 backdrop-blur-sm hidden transition-all duration-300">
+    <div class="w-full max-w-md bg-[#0D0D12]/95 border-l border-white/10 h-full flex flex-col shadow-[0_0_50px_rgba(0,0,0,0.8)] drawer-enter">
+      <div class="p-6 border-b border-white/10 flex items-center justify-between bg-slate-900/40">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl animate-bounce">🍿</span>
+          <div>
+            <h3 class="font-bold text-white text-base">Nova Concessions</h3>
+            <p class="text-xs text-amber-400 font-medium">⚡ Average Delivery: 18–22 Mins</p>
+          </div>
+        </div>
+        <button onclick="toggleSnackDrawer()" class="h-8 w-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center hover:rotate-90 transition-transform">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <div id="snack-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="p-6 border-t border-white/10 bg-slate-900/60 space-y-3">
+        <div class="flex justify-between text-sm">
+          <span class="text-slate-400">Cart Total</span>
+          <span id="cart-total-price" class="font-bold text-white">₹0.00</span>
+        </div>
+        <button onclick="triggerDemoCheckout()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 text-white font-black text-sm flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_0_25px_rgba(229,9,20,0.4)]">
+          Proceed to Instant Checkout <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 8. VIDEO PLAYER MODAL ==================== -->
+  <div id="video-player" class="fixed inset-0 z-50 bg-black flex flex-col justify-between p-4 sm:p-6 hidden">
+    <!-- Top Player Header -->
+    <div class="flex items-center justify-between text-white z-20">
+      <div class="flex items-center gap-4">
+        <button onclick="exitVideoPlayer()" class="h-10 w-10 rounded-full bg-white/10 hover:bg-red-600 flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
+          <i data-lucide="arrow-left" class="h-5 w-5"></i>
+        </button>
+        <div>
+          <h2 id="player-title" class="font-bold text-base sm:text-lg">Title</h2>
+          <p id="player-subtitle" class="text-xs text-slate-400">4K HDR • Dolby Atmos</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div id="video-status-pill" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-red-600/20 text-red-400 border border-red-600/30 animate-pulse">
+          ▶ Streaming
+        </div>
+        <!-- In-Player Audio/Subtitle Settings Button -->
+        <button onclick="togglePlayerSettingsModal()" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold flex items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-md">
+          <i data-lucide="languages" class="h-4 w-4 text-red-500"></i>
+          <span id="player-current-lang-label">Tamil (Original)</span>
+        </button>
+        <button onclick="toggleSnackDrawer()" class="px-4 py-2 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-2 hover:scale-105 active:scale-95 transition-all">
+          <span>🍿</span> Order Snacks
+        </button>
+      </div>
+    </div>
+
+    <!-- Center Video Container -->
+    <div id="player-media-wrapper" class="flex-1 flex items-center justify-center relative my-2 overflow-hidden rounded-2xl bg-black">
+      <video 
+        id="nova-main-video" 
+        class="w-full h-full max-h-[75vh] object-contain rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.9)]" 
+        controls 
+        playsinline
+        preload="auto"
+      >
+        <source id="video-source-main" src="" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <!-- Autoplay Unmute Overlay -->
+      <div id="unmute-banner" class="absolute bottom-6 left-6 hidden px-4 py-2 rounded-full bg-red-950/90 border border-red-600/40 text-white text-xs flex items-center gap-2 z-30 shadow-2xl cursor-pointer hover:scale-105 transition-all" onclick="unmuteVideo()">
+        <i data-lucide="volume-x" class="h-4 w-4 text-red-400 animate-pulse"></i> Click to Unmute Audio
+      </div>
+    </div>
+
+    <!-- Bottom Player Bar -->
+    <div id="player-native-controls" class="space-y-3 max-w-4xl mx-auto w-full z-20">
+      <div class="flex justify-between items-center text-xs text-slate-400">
+        <span class="font-mono text-red-500 font-bold">NOVAFLIX Cinematic Engine 3.0</span>
+        <div class="flex items-center gap-3 text-white">
+          <button onclick="togglePlayerSettingsModal()" class="text-xs text-slate-300 hover:text-red-400 flex items-center gap-1.5 p-1 transition-colors">
+            <i data-lucide="settings-2" class="h-4 w-4"></i> Audio & Subtitles
+          </button>
+          <button onclick="reloadActiveVideo()" class="text-xs text-red-400 hover:underline flex items-center gap-1">
+            <i data-lucide="rotate-cw" class="h-3.5 w-3.5"></i> Reload Stream
+          </button>
+          <button onclick="toggleFullscreen()" class="p-1 hover:text-red-500 hover:scale-110 transition-transform"><i data-lucide="maximize" class="h-4 w-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 9. MEDIA PLAYER LANGUAGE & AUDIO SETTINGS MODAL ==================== -->
+  <div id="player-settings-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-4">
+    <div class="relative w-full max-w-lg bg-[#0D0D12] border border-red-600/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-[0_0_50px_rgba(229,9,20,0.3)] modal-enter">
+      
+      <button onclick="togglePlayerSettingsModal()" class="absolute top-6 right-6 text-slate-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+        <div class="h-10 w-10 rounded-xl bg-red-600/20 border border-red-600/40 flex items-center justify-center text-red-500">
+          <i data-lucide="languages" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-black text-white">Audio & Subtitle Settings</h3>
+          <p class="text-xs text-slate-400">Select language track & multi-lingual subtitles</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        
+        <!-- Audio Language Section -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 text-xs font-bold text-red-400 uppercase tracking-wider">
+            <i data-lucide="volume-2" class="h-3.5 w-3.5"></i> Audio Stream
+          </div>
+          <div class="space-y-2" id="audio-language-options">
+            <button onclick="selectAudioLanguage('Tamil (Original - Dolby 5.1)')" class="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-red-600/60 bg-red-600/20 text-white transition-all lang-audio-btn">
+              <span>Tamil (Original)</span>
+              <i data-lucide="check" class="h-4 w-4 text-red-400"></i>
+            </button>
+            <button onclick="selectAudioLanguage('Telugu (Dolby 5.1)')" class="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-white/5 bg-[#14141C] text-slate-300 hover:text-white hover:border-red-600/40 transition-all lang-audio-btn">
+              <span>Telugu</span>
+            </button>
+            <button onclick="selectAudioLanguage('Hindi (Dolby Atmos)')" class="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-white/5 bg-[#14141C] text-slate-300 hover:text-white hover:border-red-600/40 transition-all lang-audio-btn">
+              <span>Hindi</span>
+            </button>
+            <button onclick="selectAudioLanguage('English (Stereo)')" class="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-white/5 bg-[#14141C] text-slate-300 hover:text-white hover:border-red-600/40 transition-all lang-audio-btn">
+              <span>English</span>
+            </button>
+            <button onclick="selectAudioLanguage('Kannada (Dolby 5.1)')" class="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-white/5 bg-[#14141C] text-slate-300 hover:text-white hover:border-red-600/40 transition-all lang-audio-btn">
+              <span>Kannada</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtitles Section -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
+            <i data-lucide="subtitles" class="h-3.5 w-3.5"></i> Subtitles (CC)
+          </div>
+          <div class="space-y-2" id="subtitle-language-options">
+            <button onclick="selectSubtitle('Off')" class="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-amber-500/60 bg-amber-500/20 text-amber-300 transition-all lang-sub-btn">
+              <span>Off</span>
+              <i data-lucide="check" class="h-4 w-4 text-amber-400"></i>
+            </button>
+            <button onclick="selectSubtitle('English (CC)')" class="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-white/5 bg-[#14141C] text-slate-300 hover:text-white hover:border-amber-500/40 transition-all lang-sub-btn">
+              <span>English [CC]</span>
+            </button>
+            <button onclick="selectSubtitle('Tamil')" class="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-white/5 bg-[#14141C] text-slate-300 hover:text-white hover:border-amber-500/40 transition-all lang-sub-btn">
+              <span>Tamil</span>
+            </button>
+            <button onclick="selectSubtitle('Hindi')" class="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-white/5 bg-[#14141C] text-slate-300 hover:text-white hover:border-amber-500/40 transition-all lang-sub-btn">
+              <span>Hindi</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Action -->
+      <div class="pt-4 border-t border-white/10 flex justify-end">
+        <button onclick="togglePlayerSettingsModal()" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-lg transition-all">
+          Apply & Return to Player
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 10. WHO'S WATCHING MODAL ==================== -->
+  <div id="profile-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-4">
+    <div class="max-w-md w-full bg-[#0D0D12] border border-white/10 rounded-3xl p-8 text-center space-y-6 shadow-2xl modal-enter">
+      <h3 class="text-2xl font-black text-white">Who's Watching?</h3>
+      <div class="grid grid-cols-3 gap-4">
+        <button onclick="selectProfile('Alex', 'AL')" class="flex flex-col items-center gap-2 group">
+          <div class="h-20 w-20 rounded-2xl bg-gradient-to-tr from-red-600 to-rose-500 p-[2px] group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(229,9,20,0.3)]">
+            <div class="h-full w-full rounded-2xl bg-[#050507] flex items-center justify-center font-bold text-xl text-white">AL</div>
+          </div>
+          <span class="text-xs font-semibold text-slate-300">Alex</span>
+        </button>
+        <button onclick="selectProfile('Sam', 'SM')" class="flex flex-col items-center gap-2 group">
+          <div class="h-20 w-20 rounded-2xl bg-gradient-to-tr from-pink-600 to-red-500 p-[2px] group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(236,72,153,0.3)]">
+            <div class="h-full w-full rounded-2xl bg-[#050507] flex items-center justify-center font-bold text-xl text-white">SM</div>
+          </div>
+          <span class="text-xs font-semibold text-slate-300">Sam</span>
+        </button>
+        <button onclick="selectProfile('Kids', 'KD')" class="flex flex-col items-center gap-2 group">
+          <div class="h-20 w-20 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-500 p-[2px] group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(245,158,11,0.4)]">
+            <div class="h-full w-full rounded-2xl bg-[#050507] flex items-center justify-center font-bold text-xl text-amber-400">KD</div>
+          </div>
+          <span class="text-xs font-semibold text-amber-300">Kids Zone</span>
+        </button>
+      </div>
+      <button onclick="toggleProfileModal()" class="text-xs font-semibold text-slate-400 hover:text-white transition-colors">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ==================== 11. SCRIPT & LIVE ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       MOVIES & SERIES CATALOG DATA (Exact Original Dataset Preserved)
+       ========================================================================= */
+    const MOVIES_DATA = [
+      {
+        id: "m1",
+        title: "Jailer 2 ",
+        type: "Movie Song",
+        genres: [ "Only Action"],
+        rating: 9.9,
+        year: 2026,
+        quality: "4K Dolby Atmos",
+        duration: "4 Mins",
+        bannerImage: "./images/jailer.jpg",
+        posterImage: "./images/jailer 2.jpg",
+        videoUrl: "./images/jailer.mp4",
+        description: "SuperStar Rajinikanth's Ala Bolelo",
+        isFeaturedHero: true
+      },
+      {
+        id: "m2",
+        title: "The Chrono Heist",
+        type: "Movie",
+        genres: ["Action", "Sci-Fi"],
+        rating: 4.8,
+        year: 2025,
+        quality: "4K HDR",
+        duration: "2h 14m",
+        bannerImage: "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1600&auto=format&fit=crop",
+        posterImage: "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=600&auto=format&fit=crop",
+        videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+        description: "A specialized rogue syndicate breaches high-security timeline locks to retrieve artifacts before catastrophic global collapse.",
+        isFeaturedHero: false
+      },
+      {
+        id: "m3",
+        title: "Cyber City 2099",
+        type: "Series",
+        genres: ["Sci-Fi", "Drama"],
+        rating: 4.7,
+        year: 2026,
+        quality: "4K Vision",
+        duration: "S2 : E4",
+        bannerImage: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=1600&auto=format&fit=crop",
+        posterImage: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600&auto=format&fit=crop",
+        videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        description: "Synthetic detectives investigate crimes that the central mainframe claims never occurred.",
+        isFeaturedHero: false
+      },
+      {
+        id: "m4",
+        title: "Deep Horizon",
+        type: "Movie",
+        genres: ["Action", "Adventure"],
+        rating: 4.6,
+        year: 2024,
+        quality: "1080p HD",
+        duration: "1h 56m",
+        bannerImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1600&auto=format&fit=crop",
+        posterImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600&auto=format&fit=crop",
+        videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+        description: "An oceanographic sub descends into the Mariana Trench's uncharted sub-mantle caves, uncovering a dormant biological anomaly.",
+        isFeaturedHero: false
+      }
+    ];
+
+    const SNACKS_DATA = [
+      { id: "s1", name: "Truffle Butter Tub", desc: "Jumbo 500g tub with parmesan drizzle", price: 299, tag: "Bestseller", tagColor: "bg-red-500/20 text-red-400" },
+      { id: "s2", name: "Artisan Queso Nachos", desc: "Corn chips with double smoked cheese dip", price: 249, tag: "Warm", tagColor: "bg-amber-500/20 text-amber-300" },
+      { id: "s3", name: "Dark Nebula Slushie", desc: "Blueberry craft soda with frozen crystals", price: 179, tag: "Chilled", tagColor: "bg-rose-500/20 text-rose-300" }
+    ];
+
+    let cart = [];
+    let selectedGenre = "All";
+
+    // Player Language States
+    let currentAudioLanguage = "Tamil (Original)";
+    let currentSubtitle = "Off";
+
+    // Cricket Live Score State
+    let cricketScore = 163;
+    let cricketWickets = 3;
+    let cricketBalls = 0;
+    let totalOvers = 17.0;
+    let reqRuns = 32;
+    let reqBalls = 18;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Play First-Load Cinematic Intro
+      setTimeout(() => {
+        const intro = document.getElementById("cinematic-intro");
+        if (intro) {
+          intro.style.opacity = "0";
+          intro.style.transform = "scale(1.08)";
+          setTimeout(() => {
+            intro.style.display = "none";
+          }, 800);
+        }
+      }, 2000);
+
+      renderHero();
+      renderGenreChips();
+      renderMovies(MOVIES_DATA);
+      renderSnacks();
+      lucide.createIcons();
+
+      setInterval(simulateCricketTicker, 8000);
+    });
+
+    /* =========================================================================
+       SUBSCRIPTION PLAN CHECKOUT TRIGGER
+       ========================================================================= */
+    function subscribePlan(planName, price) {
+      alert(`🎉 Congratulations! You have selected the ${planName} (${price}). Your subscription is activated.`);
+    }
+
+    /* =========================================================================
+       MEDIA PLAYER SETTINGS & LANGUAGE HANDLERS
+       ========================================================================= */
+    function togglePlayerSettingsModal() {
+      const modal = document.getElementById("player-settings-modal");
+      modal.classList.toggle("hidden");
+    }
+
+    function selectAudioLanguage(lang) {
+      currentAudioLanguage = lang;
+      document.getElementById("player-current-lang-label").innerText = lang.split(' ')[0];
+      
+      const buttons = document.querySelectorAll("#audio-language-options .lang-audio-btn");
+      buttons.forEach(btn => {
+        const text = btn.innerText.trim();
+        if (text.startsWith(lang.split(' ')[0])) {
+          btn.className = "w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-red-600/60 bg-red-600/20 text-white transition-all lang-audio-btn";
+          btn.innerHTML = `<span>${text}</span><i data-lucide="check" class="h-4 w-4 text-red-400"></i>`;
+        } else {
+          btn.className = "w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-white/5 bg-[#14141C] text-slate-300 hover:text-white hover:border-red-600/40 transition-all lang-audio-btn";
+          btn.innerHTML = `<span>${text}</span>`;
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function selectSubtitle(sub) {
+      currentSubtitle = sub;
+      const buttons = document.querySelectorAll("#subtitle-language-options .lang-sub-btn");
+      buttons.forEach(btn => {
+        const text = btn.innerText.trim();
+        if (text.startsWith(sub.split(' ')[0])) {
+          btn.className = "w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-amber-500/60 bg-amber-500/20 text-amber-300 transition-all lang-sub-btn";
+          btn.innerHTML = `<span>${text}</span><i data-lucide="check" class="h-4 w-4 text-amber-400"></i>`;
+        } else {
+          btn.className = "w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between border border-white/5 bg-[#14141C] text-slate-300 hover:text-white hover:border-amber-500/40 transition-all lang-sub-btn";
+          btn.innerHTML = `<span>${text}</span>`;
+        }
+      });
+      lucide.createIcons();
+    }
+
+    /* =========================================================================
+       LOGIN HANDLERS
+       ========================================================================= */
+    function toggleLoginModal() {
+      document.getElementById("login-modal").classList.toggle("hidden");
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      document.getElementById("login-btn-text").innerText = "Account";
+      toggleLoginModal();
+      alert("Welcome back! Signed in to NOVAFLIX.");
+    }
+
+    /* =========================================================================
+       LIVE CRICKET ENGINE
+       ========================================================================= */
+    function simulateNextBall() {
+      if (reqRuns <= 0 || reqBalls <= 0 || cricketWickets >= 10) return;
+
+      const outcomes = [0, 1, 2, 4, 6, "W"];
+      const outcome = outcomes[Math.floor(Math.random() * outcomes.length)];
+      
+      const ballsContainer = document.getElementById("cricket-balls-container");
+      const commentary = document.getElementById("cricket-commentary");
+
+      reqBalls--;
+      cricketBalls++;
+
+      let badgeClass = "bg-slate-900 text-white";
+      if (outcome === 4) badgeClass = "bg-amber-500 text-black font-black";
+      if (outcome === 6) badgeClass = "bg-red-600 text-white font-black shadow-[0_0_12px_rgba(229,9,20,0.8)] animate-pulse";
+      if (outcome === "W") badgeClass = "bg-rose-600 text-white font-black";
+
+      if (outcome === "W") {
+        cricketWickets++;
+        commentary.innerText = "OUT! Timber! Bowled him with a searing yorker!";
+      } else {
+        cricketScore += outcome;
+        reqRuns = Math.max(0, reqRuns - outcome);
+        if (outcome === 6) commentary.innerText = "SIX! Powered over long-on with magnificent timing!";
+        else if (outcome === 4) commentary.innerText = "FOUR! Pierces the gap through covers!";
+        else if (outcome === 0) commentary.innerText = "Dot ball! Good length delivery beating the bat.";
+        else commentary.innerText = `Steals ${outcome} run(s) with fast running.`;
+      }
+
+      const ballDot = document.createElement("span");
+      ballDot.className = `h-8 w-8 rounded-full ${badgeClass} text-xs flex items-center justify-center ball-dot border border-white/10 flex-shrink-0`;
+      ballDot.innerText = outcome;
+      ballsContainer.appendChild(ballDot);
+
+      if (cricketBalls >= 6) {
+        cricketBalls = 0;
+        totalOvers = Math.floor(totalOvers) + 1.0;
+        ballsContainer.innerHTML = "";
+      } else {
+        totalOvers = Math.floor(totalOvers) + (cricketBalls / 10);
+      }
+
+      document.getElementById("cricket-live-score").innerText = cricketScore;
+      document.getElementById("cricket-live-wickets").innerText = cricketWickets;
+      document.getElementById("cricket-live-overs").innerText = totalOvers.toFixed(1);
+      document.getElementById("cricket-req-runs").innerText = reqRuns;
+      document.getElementById("cricket-req-balls").innerText = reqBalls;
+
+      const currentRR = (cricketScore / (totalOvers || 1)).toFixed(2);
+      document.getElementById("cricket-crr").innerText = currentRR;
+    }
+
+    function simulateCricketTicker() {
+      simulateNextBall();
+    }
+
+    function launchLiveStream(channelName) {
+      launchVideoPlayer({
+        title: `ICC T20 Final — ${channelName}`,
+        quality: "Ultra HD 4K 60FPS",
+        videoUrl: "./images/jailer.mp4"
+      });
+    }
+
+    /* =========================================================================
+       VIDEO PLAYER ENGINE
+       ========================================================================= */
+    function launchVideoPlayerById(id) {
+      const movie = MOVIES_DATA.find(m => m.id === id) || MOVIES_DATA[0];
+      launchVideoPlayer(movie);
+    }
+
+    function launchVideoPlayer(media) {
+      const videoEl = document.getElementById("nova-main-video");
+      const videoSrc = document.getElementById("video-source-main");
+      const statusPill = document.getElementById("video-status-pill");
+      const unmuteBanner = document.getElementById("unmute-banner");
+
+      document.getElementById("player-title").innerText = media.title;
+      document.getElementById("player-subtitle").innerText = `${media.quality || '4K HDR'} • Live Streaming`;
+
+      videoSrc.src = media.videoUrl;
+      videoEl.load();
+
+      document.getElementById("video-player").classList.remove("hidden");
+      statusPill.classList.remove("hidden");
+
+      const playPromise = videoEl.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          unmuteBanner.classList.add("hidden");
+        }).catch(error => {
+          console.warn("Autoplay with audio blocked. Playing muted...", error);
+          videoEl.muted = true;
+          videoEl.play();
+          unmuteBanner.classList.remove("hidden");
+        });
+      }
+      lucide.createIcons();
+    }
+
+    function unmuteVideo() {
+      const videoEl = document.getElementById("nova-main-video");
+      videoEl.muted = false;
+      document.getElementById("unmute-banner").classList.add("hidden");
+    }
+
+    function reloadActiveVideo() {
+      const videoEl = document.getElementById("nova-main-video");
+      videoEl.load();
+      videoEl.play();
+    }
+
+    function exitVideoPlayer() {
+      const videoEl = document.getElementById("nova-main-video");
+      videoEl.pause();
+      videoEl.currentTime = 0;
+      document.getElementById("video-player").classList.add("hidden");
+    }
+
+    function toggleFullscreen() {
+      const videoEl = document.getElementById("nova-main-video");
+      if (!document.fullscreenElement) {
+        if (videoEl.requestFullscreen) videoEl.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    /* =========================================================================
+       UI RENDER FUNCTIONS
+       ========================================================================= */
+    function renderHero() {
+      const hero = MOVIES_DATA.find(m => m.isFeaturedHero) || MOVIES_DATA[0];
+      const container = document.getElementById("hero-section");
+      
+      container.innerHTML = `
+        <!-- Background Image Layer -->
+        <div class="absolute inset-0 overflow-hidden z-0 bg-[#0D0D12]">
+          <img 
+            id="hero-img-element"
+            src="${hero.bannerImage}" 
+            alt="${hero.title}" 
+            class="w-full h-full object-cover object-center animate-ken-burns"
+            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1600&auto=format&fit=crop';"
+          >
+        </div>
+
+        <!-- Dark Gradient Overlay -->
+        <div class="absolute inset-0 hero-mask z-10 pointer-events-none"></div>
+
+        <!-- Text & Action Buttons Layer -->
+        <div class="max-w-2xl space-y-5 relative z-20">
+          <div class="flex items-center gap-3">
+            <span class="px-3.5 py-1 rounded-full bg-red-600/25 border border-red-500/50 text-red-400 text-xs font-black tracking-wider uppercase shadow-[0_0_15px_rgba(229,9,20,0.3)]">
+              ${hero.type}
+            </span>
+            <span class="text-slate-300 text-xs font-semibold flex items-center gap-1">
+              <i data-lucide="star" class="h-3.5 w-3.5 text-amber-400 fill-amber-400"></i> ${hero.rating} • ${hero.year} • ${hero.quality}
+            </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
+            ${hero.title.split(' ')[0]} <span class="bg-gradient-to-r from-red-500 via-rose-400 to-amber-400 bg-clip-text text-transparent">${hero.title.split(' ').slice(1).join(' ')}</span>
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-base line-clamp-3 leading-relaxed">
+            ${hero.description}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <button onclick="launchVideoPlayerById('${hero.id}')" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-red-600 via-red-500 to-rose-600 text-white font-black text-sm flex items-center gap-2.5 shadow-[0_0_25px_rgba(229,9,20,0.6)] hover:shadow-[0_0_40px_rgba(229,9,20,0.85)] hover:scale-105 active:scale-95 transition-all">
+              <i data-lucide="play" class="h-4 w-4 fill-white"></i> Play Now
+            </button>
+
+            <button onclick="toggleSnackDrawer()" class="px-6 py-3.5 rounded-full glass-panel hover:bg-white/15 text-white font-semibold text-sm flex items-center gap-2 hover:scale-105 active:scale-95 transition-all">
+              🍿 Order Bites
+            </button>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderGenreChips() {
+      const genres = ["All", ...new Set(MOVIES_DATA.flatMap(m => m.genres))];
+      const container = document.getElementById("genre-filter-chips");
+      
+      container.innerHTML = genres.map(genre => `
+        <button onclick="filterByGenre('${genre}')" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${selectedGenre === genre ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-[0_0_15px_rgba(229,9,20,0.4)] scale-105' : 'bg-[#0D0D12] text-slate-400 hover:text-white border border-white/5 hover:border-red-600/30'}">
+          ${genre}
+        </button>
+      `).join('');
+    }
+
+    function renderMovies(movies) {
+      const container = document.getElementById("movies-grid");
+      document.getElementById("result-count").innerText = `${movies.length} titles`;
+
+      if (movies.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-16 text-center space-y-3">
+            <i data-lucide="film" class="h-10 w-10 text-slate-600 mx-auto"></i>
+            <p class="text-base text-slate-400 font-bold">No titles found</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = movies.map(movie => `
+        <div onclick="launchVideoPlayerById('${movie.id}')" class="cinema-card group relative bg-[#0D0D12] rounded-2xl border border-white/5 overflow-hidden p-4 cursor-pointer">
+          <div class="aspect-video rounded-xl bg-slate-800 mb-3 relative overflow-hidden flex items-center justify-center">
+            <img src="${movie.posterImage}" alt="${movie.title}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all"></div>
+            <div class="card-play-btn h-10 w-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all duration-300">
+              <i data-lucide="play" class="h-4 w-4 fill-current ml-0.5"></i>
+            </div>
+            <span class="absolute top-2 left-2 text-[9px] font-black uppercase px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-red-400 border border-white/10 shadow-sm">
+              ${movie.genres[0]}
+            </span>
+          </div>
+          <div class="flex justify-between items-start">
+            <div class="space-y-1">
+              <h3 class="font-bold text-sm text-white group-hover:text-red-500 transition-colors line-clamp-1">${movie.title}</h3>
+              <p class="text-xs text-slate-400">${movie.duration} • <span class="text-amber-400">★ ${movie.rating}</span></p>
+            </div>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#14141C] text-slate-300 border border-white/5">${movie.quality.split(' ')[0]}</span>
+          </div>
+        </div>
+      `).join('');
+      
+      lucide.createIcons();
+    }
+
+    function renderSnacks() {
+      const container = document.getElementById("snack-items-container");
+      container.innerHTML = SNACKS_DATA.map(snack => `
+        <div class="p-4 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-red-500/40 transition-all flex justify-between gap-3 group">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm text-white group-hover:text-red-400 transition-colors">${snack.name}</span>
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${snack.tagColor}">${snack.tag}</span>
+            </div>
+            <p class="text-xs text-slate-400">${snack.desc}</p>
+            <p class="text-sm font-black text-white pt-1">₹${snack.price}</p>
+          </div>
+          <button onclick="addSnackToCart('${snack.id}')" class="self-center px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-red-600 hover:text-white text-xs font-bold transition-all hover:scale-105 active:scale-95 shadow-sm">
+            + Add
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function handleSearch(query) {
+      const filtered = MOVIES_DATA.filter(m => 
+        m.title.toLowerCase().includes(query.toLowerCase()) ||
+        m.genres.some(g => g.toLowerCase().includes(query.toLowerCase())) ||
+        m.description.toLowerCase().includes(query.toLowerCase())
+      );
+      renderMovies(filtered);
+    }
+
+    function filterByGenre(genre) {
+      selectedGenre = genre;
+      renderGenreChips();
+      if (genre === "All") {
+        renderMovies(MOVIES_DATA);
+      } else {
+        const filtered = MOVIES_DATA.filter(m => m.genres.includes(genre));
+        renderMovies(filtered);
+      }
+    }
+
+    function addSnackToCart(id) {
+      const snack = SNACKS_DATA.find(s => s.id === id);
+      if (snack) {
+        cart.push(snack);
+        document.getElementById("cart-badge").innerText = cart.length;
+        const total = cart.reduce((acc, curr) => acc + curr.price, 0);
+        document.getElementById("cart-total-price").innerText = `₹${total}.00`;
+      }
+    }
+
+    function triggerDemoCheckout() {
+      if (cart.length === 0) return alert("Your snack tray is empty!");
+      alert(`Order confirmed for ${cart.length} items! 🍿 Delivered to your seat in 18 minutes.`);
+      cart = [];
+      document.getElementById("cart-badge").innerText = "0";
+      document.getElementById("cart-total-price").innerText = "₹0.00";
+      toggleSnackDrawer();
+    }
+
+    function toggleSnackDrawer() {
+      document.getElementById("snack-drawer").classList.toggle("hidden");
+    }
+
+    function toggleProfileModal() {
+      document.getElementById("profile-modal").classList.toggle("hidden");
+    }
+
+    function selectProfile(name, initials) {
+      document.getElementById("nav-avatar").innerText = initials;
+      toggleProfileModal();
+      if (name === 'Kids') {
+        const kidsSec = document.getElementById("kids-section");
+        kidsSec.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  </script>
+</body>
+</html>
